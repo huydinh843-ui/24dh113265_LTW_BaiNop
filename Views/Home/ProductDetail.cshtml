@@ -1,0 +1,73 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.ProductDetailVM
+@{
+    ViewBag.Title = Model.Product.ProductName; 
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml"; 
+}
+
+<style>
+    .prod-detail-img {
+        max-width: 100%;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+
+    .prod-price-lg {
+        font-size: 28px;
+        font-weight: bold;
+        color: red;
+    }
+
+    .prod-sale-lg {
+        font-size: 16px;
+        color: grey;
+    }
+</style>
+
+<h2>@Model.Product.ProductName</h2>
+<hr />
+
+<div class="row">
+    @* ===== KHỐI BÊN TRÁI (ẢNH) ===== *@
+    <div class="col-md-4">
+        <img src="@Url.Content(Model.Product.ProductImage)" alt="@Model.Product.ProductName" class="prod-detail-img" />
+    </div>
+
+    @* ===== KHỐI GIỮA (THÔNG TIN & MUA HÀNG) ===== *@
+<div class="col-md-5">
+    <p class="prod-price-lg">@Model.Product.ProductPrice.ToString("N0") VNĐ</p>
+    <p class="prod-sale-lg">Đã bán: @Model.Product.OrderDetails.Count()</p>
+    <p>Từ sách: @Model.Product.Category.CategoryName</p>
+    <hr />
+    <h4>Mô tả</h4>
+    <p>@Html.DisplayFor(model => model.Product.ProductDescription)</p>
+    <hr />
+
+    @* ===== FORM THÊM VÀO GIỎ HÀNG ===== *@
+    @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+    {
+        @Html.Hidden("ProductID", Model.Product.ProductID)
+        <div class="form-group form-inline">
+            <label for="quantity">Số lượng:</label>
+            @Html.TextBoxFor(model => model.Quantity, new { @class = "form-control", @type = "number", @min = "1", @value = "1", @style = "width: 80px;" })
+
+            <button type="submit" class="btn btn-danger">
+                Thêm vào giỏ hàng
+            </button>
+        </div>
+    }
+</div>
+
+    @* ===== KHỐI BÊN PHẢI (BÁN CHẠY) ===== *@
+    <div class="col-md-3">
+        @Html.Partial("_PVTopProduct", Model)
+    </div>
+</div>
+
+<hr />
+
+@* ===== KHỐI SẢN PHẨM TƯƠNG TỰ (BÊN DƯỚI) ===== *@
+<div class="row">
+    <div class="col-md-12">
+        @Html.Partial("_PVRelatedProduct", Model)
+    </div>
+</div>

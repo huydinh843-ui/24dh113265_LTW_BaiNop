@@ -1,0 +1,49 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.ProductSearchVM
+@using PagedList.Mvc;
+@using PagedList;
+
+@{
+    ViewBag.Title = "Danh sách Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<h2 class="bg-success" style="padding:10px;">DANH SÁCH SẢN PHẨM</h2>
+
+<p>
+    
+    @Html.ActionLink("Thêm mới", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+
+@using (Html.BeginForm("Index", "Products", FormMethod.Get, new { @class = "form-inline" }))
+{
+    <div class="form-group">
+        @Html.LabelFor(m => m.SearchTerm, "Tìm kiếm:", new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.SearchTerm, new { @class = "form-control", @placeholder = "Nhập tên, mô tả..." })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.MinPrice, "Giá từ:", new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.MinPrice, new { @class = "form-control", @type = "number", @placeholder = "Giá tối thiểu" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.MaxPrice, "Đến:", new { @class = "control-label" })
+        @Html.TextBoxFor(m => m.MaxPrice, new { @class = "form-control", @type = "number", @placeholder = "Giá tối đa" })
+    </div>
+    <button type="submit" class="btn btn-default">Tìm kiếm</button>
+}
+
+<hr />
+
+
+<div>
+    <strong>Sắp xếp theo:</strong>
+    @Html.ActionLink("Tên tăng dần", "Index", new { sortOrder = "name_asc", searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice }) |
+    @Html.ActionLink("Tên giảm dần", "Index", new { sortOrder = "name_desc", searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice }) |
+    @Html.ActionLink("Giá tăng dần", "Index", new { sortOrder = "price_asc", searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice }) |
+    @Html.ActionLink("Giá giảm dần", "Index", new { sortOrder = "price_desc", searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice })
+</div>
+<br />
+
+
+@Html.Partial("PVListProduct", Model)

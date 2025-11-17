@@ -1,0 +1,56 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.ProductDetailVM
+@* Thêm CSS (giống hệt file _PVFeatureProduct) *@
+<style>
+    .feature-container {
+        display: flex;
+        overflow-x: auto; 
+        gap: 15px;
+    }
+
+    .fproduct-item {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        min-width: 200px; 
+        text-align: center;
+    }
+
+        .fproduct-item img {
+            max-height: 160px;
+            margin-bottom: 10px;
+        }
+
+    .prodPrice {
+        color: red;
+        font-weight: bold;
+    }
+
+    .prodSale {
+        color: grey;
+        font-size: 0.9em;
+    }
+</style>
+
+<h4>Sản phẩm tương tự</h4>
+
+@if (Model.RelatedProducts != null && Model.RelatedProducts.Any())
+{
+    <div class="feature-container">
+        @foreach (var product in Model.RelatedProducts)
+        {
+            <div class="fproduct-item">
+                <a href="@Url.Action("ProductDetail", "Home", new { id = product.ProductID })">
+                    <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                </a>
+                <p class="prodPrice">@product.ProductPrice.ToString("N0") VNĐ</p>
+                <h5>@Html.DisplayFor(modelItem => product.ProductName)</h5>
+                <p class="prodSale">Đã bán: @product.OrderDetails.Count()</p>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>Không có sản phẩm tương tự.</p>
+}
+<hr />

@@ -1,0 +1,26 @@
+﻿@model _24dh113265_LTW.Models.Product
+
+@{
+    ViewBag.Title = "Xóa Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="bg-success" style="padding:10px;">XÓA SẢN PHẨM</h2>
+
+<h3 class="alert-danger" style="padding:10px;">Bạn thực sự muốn xóa sản phẩm này à?</h3>
+<div>
+    <hr />
+    
+    @Html.Partial("PVProductInfo", Model)
+    <hr />
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Xóa" class="btn btn-danger" /> |
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    }
+</div>

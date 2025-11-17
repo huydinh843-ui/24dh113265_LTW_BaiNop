@@ -1,0 +1,85 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.Cart
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_CustomerLayout.cshtml";
+}
+
+<h2 style="padding:10px;">GIỎ HÀNG</h2>
+
+@if (Model.Items.Any())
+{
+    <table class="table table-hover">
+        <thead>
+            <tr class="bg-success">
+                <th>Sản phẩm</th>
+                <th></th>
+                <th>Đơn giá</th>
+                <th style="width: 150px;">Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>
+                        <img src="@Url.Content(item.ProductImage)" width="100" />
+                    </td>
+                    <td>@item.ProductName</td>
+                    <td>@item.UnitPrice.ToString("N0") VNĐ</td>
+                    <td>
+                        @* Form Cập nhật Số lượng *@
+                        @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Post, new { @class = "form-inline" }))
+                        {
+                            @Html.Hidden("id", item.ProductID)
+                            <input type="number" name="quantity" value="@item.Quantity" class="form-control" style="width: 80px;" min="1" />
+                            <button type="submit" class="btn btn-sm btn-default">Cập nhật</button>
+                        }
+                    </td>
+                    <td>@item.TotalPrice.ToString("N0") VNĐ</td>
+                    <td>
+                        @* Form Xóa Sản phẩm *@
+                        @using (Html.BeginForm("RemoveFromCart", "Cart", FormMethod.Post))
+                        {
+                            @Html.Hidden("id", item.ProductID)
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-right">
+                    <strong>Tổng cộng:</strong>
+                </td>
+                <td colspan="2">
+                    <strong style="color: red; font-size: 20px;">@Model.TotalValue().ToString("N0") VNĐ</strong>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="row">
+        <div class="col-md-6">
+            @Html.ActionLink("Tiếp tục mua hàng", "Index", "Home", null, new { @class = "btn btn-default" })
+
+            @* Form Xóa sạch giỏ hàng *@
+            @using (Html.BeginForm("ClearCart", "Cart", FormMethod.Post))
+            {
+                <button type="submit" class="btn btn-warning">Xóa sạch giỏ hàng</button>
+            }
+        </div>
+        <div class="col-md-6 text-right">
+            @Html.ActionLink("Tiến hành Đặt hàng", "Checkout", "Order", null, new { @class = "btn btn-danger btn-lg" })
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        Bạn chưa có sản phẩm nào trong giỏ hàng.
+        @Html.ActionLink("Hãy quay lại mua sắm!", "Index", "Home")
+    </div>
+}

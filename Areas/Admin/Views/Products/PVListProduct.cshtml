@@ -1,0 +1,70 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.ProductSearchVM
+@using PagedList.Mvc;
+@using PagedList;
+
+
+<head>
+    <style>
+        img {
+            height: 150px;
+            max-width: 150px;
+        }
+    </style>
+</head>
+
+
+<table class="table bg-info container-fluid">
+    <thead>
+      
+        <tr class="bg-success">
+            <th class="col-md-2">
+                Hình ảnh
+            </th>
+            <th class="col-md-3">
+                Tên sản phẩm
+            </th>
+            <th class="col-md-1">
+                Đơn giá
+            </th>
+            <th class="col-md-2">
+                Danh mục
+            </th>
+            <th class="col-md-4"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Products)
+        {
+            <tr>
+                <td>
+                   
+                    <img src="@Url.Content(item.ProductImage)" />
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProductPrice)
+                </td>
+                <td>
+                   
+                    @Html.DisplayFor(modelItem => item.Category.CategoryName)
+                </td>
+                <td>
+                   
+                    @Html.ActionLink("Sửa", "Edit", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" }) |
+                    @Html.ActionLink("Chi tiết", "Details", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" }) |
+                    @Html.ActionLink("Xóa", "Delete", new { id = item.ProductID }, new { @class = "btn btn-primary btn-sm" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+
+<div class="pagination-container">
+    @Html.PagedListPager(Model.Products, page => Url.Action("Index",
+        new { page, searchTerm = Model.SearchTerm, minPrice = Model.MinPrice, maxPrice = Model.MaxPrice, sortOrder = Model.SortOrder }),
+        PagedListRenderOptions.ClassicPlusFirstAndLast)
+</div>

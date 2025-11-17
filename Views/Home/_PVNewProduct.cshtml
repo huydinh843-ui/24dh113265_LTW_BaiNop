@@ -1,0 +1,39 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.HomeProductVM
+@using PagedList.Mvc;
+@using PagedList;
+@* Thêm link CSS (nếu chưa có) *@
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<section class="container-fluid listProduct">
+    <h2>Sản phẩm mới</h2>
+    @if (Model.NewProducts != null && Model.NewProducts.Any())
+    {
+        <ul class="list-container">
+            @foreach (var product in Model.NewProducts)
+            {
+                <li class="lproduct-item">
+                    <a href="@Url.Action("ProductDetail", "Home", new { id = product.ProductID })">
+                        <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                    </a>
+                    <p class="prodPrice">@product.ProductPrice.ToString("N0") VNĐ</p>
+                    <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName)</p>
+                    <p class="prodCate">@Html.DisplayFor(modelItem => product.Category.CategoryName)</p>
+                    <p class="prodSale">Đã bán: &nbsp; @product.OrderDetails.Count()</p>
+                </li>
+            }
+        </ul>
+
+        <hr />
+
+        @* ===== THANH PHÂN TRANG ===== *@
+        <div class="pagination-container">
+            @Html.PagedListPager(Model.NewProducts, page => Url.Action("Index",
+                new { page, searchTerm = Model.SearchTerm }),
+                PagedListRenderOptions.ClassicPlusFirstAndLast)
+        </div>
+    }
+    else
+    {
+        <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+    }
+</section>

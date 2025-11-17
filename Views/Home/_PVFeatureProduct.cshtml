@@ -1,0 +1,28 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.HomeProductVM
+@* Thêm link CSS (nếu chưa có) *@
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+
+<section class="container-fluid featureProd">
+    <h2>Sản phẩm nổi bật</h2>
+    @if (Model.FeaturedProducts != null && Model.FeaturedProducts.Any())
+    {
+        <div class="feature-container">
+            @foreach (var product in Model.FeaturedProducts)
+            {
+                <div class="fproduct-item">
+                    <a href="@Url.Action("ProductDetail", "Home", new { id = product.ProductID })">
+                        <img src="@Url.Content(product.ProductImage)" alt="@product.ProductName" />
+                    </a>
+                    <p class="prodPrice">@product.ProductPrice.ToString("N0") VNĐ</p>
+                    <p class="prodName">@Html.DisplayFor(modelItem => product.ProductName)</p>
+                    <p class="prodCate">@Html.DisplayFor(modelItem => product.Category.CategoryName)</p>
+                    <p class="prodSale">Đã bán: &nbsp; @product.OrderDetails.Count()</p>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>Không có sản phẩm nổi bật nào.</p>
+    }
+</section>

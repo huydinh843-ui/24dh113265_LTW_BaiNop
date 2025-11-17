@@ -1,0 +1,81 @@
+﻿@model _24dh113265_LTW.Models.ViewModel.HomeProductVM
+@{
+    ViewBag.Title = "Trang Chủ";
+    Layout = null; 
+}
+
+<nav class="navbar navbar-inverse navbar-fixed-top">
+    <div class="container">
+        <div class="navbar-header">
+            @Html.ActionLink("MyStore", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+        </div>
+        <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav navbar-right">
+                <li>
+                    
+                    <a href="@Url.Action("Index", "Cart")">Giỏ hàng</a>
+                </li>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <li>
+                        <a href="#">Xin chào, @User.Identity.Name</a>
+                    </li>
+                    <li>
+                        @Html.ActionLink("Đăng xuất", "Logout", "Account")
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        @Html.ActionLink("Đăng ký", "Register", "Account")
+                    </li>
+                    <li>
+                        @Html.ActionLink("Đăng nhập", "Login", "Account")
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container" style="padding-top: 60px;">
+    
+    <div class="jumbotron">
+        <h1>Chào mừng đến trang E-commerce</h1>
+        <p class="lead">Mua sắm trực tuyến với hàng ngàn sản phẩm đa dạng và chất lượng.</p>
+        <p><a href="#san-pham-moi" class="btn btn-primary btn-lg">Bắt đầu mua sắm &raquo;</a></p>
+    </div>
+
+    
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "form-inline text-center" }))
+            {
+                <div class="form-group">
+                    @Html.TextBoxFor(m => m.SearchTerm, new { @class = "form-control", @placeholder = "Nhập tên, mô tả...", @style = "width: 300px;" })
+                </div>
+                <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            }
+        </div>
+    </div>
+    <hr />
+
+   
+    <div class="row">
+        <div class="col-md-12">
+            @Html.Partial("_PVFeatureProduct", Model)
+        </div>
+    </div>
+
+    
+    <div class="row" id="san-pham-moi">
+        <div class="col-md-12">
+            @Html.Partial("_PVNewProduct", Model)
+        </div>
+    </div>
+</div>
+
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link href="~/Content/myStyle/CustomerHome.css" rel="stylesheet" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
